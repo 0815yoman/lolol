@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 體育轉播生成器</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#5E89C7] min-h-screen p-6 font-sans text-black">
+
+  <!-- 外框模擬筆電畫面 -->
+  <div class="max-w-7xl mx-auto border-[14px] border-gray-700 rounded-[40px] overflow-hidden shadow-2xl">
+
+    <!-- 主內容區 -->
+    <div class="p-8 bg-[#5E89C7]">
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+        <!-- 左側區塊 -->
+        <div class="lg:col-span-2 space-y-6">
+
+          <!-- 比賽影片區 -->
+          <div class="relative bg-black rounded-3xl overflow-hidden border-4 border-dashed border-gray-500 aspect-video">
+
+            <!-- 比賽背景圖 -->
+            <img
+              src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?q=80&w=1600&auto=format&fit=crop"
+              class="w-full h-full object-cover opacity-80"
+              alt="sports"
+            >
+
+            <!-- LIVE 標籤 -->
+            <div class="absolute top-4 left-4 bg-red-600 text-white px-4 py-1 rounded-full font-bold shadow-lg">
+              LIVE
+            </div>
+
+            <!-- AI 主播字幕 -->
+            <div class="absolute top-10 left-1/2 -translate-x-1/2 bg-black/60 text-white px-6 py-4 rounded-2xl text-2xl font-bold max-w-2xl text-center backdrop-blur-md">
+              現在局勢 4:0，日本真的要醒了吧！
+            </div>
+
+            <!-- 播放控制項 -->
+            <div class="absolute bottom-4 left-4 flex gap-4 bg-black/60 p-4 rounded-2xl backdrop-blur-md">
+              <button class="w-14 h-14 rounded-full border-2 border-white text-white text-xl hover:scale-110 transition">⏮</button>
+              <button class="w-14 h-14 rounded-full border-2 border-white text-white text-xl hover:scale-110 transition">▶</button>
+              <button class="w-14 h-14 rounded-full border-2 border-white text-white text-xl hover:scale-110 transition">⏸</button>
+              <button class="w-14 h-14 rounded-full border-2 border-white text-white text-xl hover:scale-110 transition">⏭</button>
+            </div>
+
+            <!-- 記分板 -->
+            <div class="absolute bottom-4 right-4 bg-black/70 text-white rounded-2xl px-4 py-3 backdrop-blur-md shadow-xl">
+              <div class="flex gap-6 text-sm">
+
+                <div>
+                  <div class="font-bold">TPE 4</div>
+                  <div class="font-bold">JPN 0</div>
+                </div>
+
+                <div>
+                  <div>6TH</div>
+                  <div>0 OUT</div>
+                </div>
+
+                <div>
+                  <div>128 KM/H</div>
+                  <div>79 MPH</div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- AI 聊天室 -->
+          <div class="bg-black/20 rounded-3xl p-6 backdrop-blur-md border border-black/20">
+
+            <!-- 聊天室標題 -->
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-2xl font-bold">AI 聊天室</h2>
+
+              <div class="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+                CHAOS LEVEL 78%
+              </div>
+            </div>
+
+            <!-- 聊天訊息 -->
+            <div class="space-y-3 h-64 overflow-y-auto bg-black/10 rounded-2xl p-4">
+              <div><strong>[鄉民阿哲]</strong>：這守備像在等下班。</div>
+              <div><strong>[毒奶分析師]</strong>：主播剛剛說穩了，完了。</div>
+              <div><strong>[棒球神童]</strong>：這球真的有料。</div>
+              <div><strong>[賭徒老王]</strong>：我現在心跳 140。</div>
+              <div><strong>[AI小編]</strong>：本失誤由情緒管理課程贊助。</div>
+            </div>
+
+            <!-- 輸入訊息 -->
+            <div class="flex gap-3 mt-4">
+              <input
+                type="text"
+                placeholder="輸入訊息..."
+                class="flex-1 rounded-2xl px-4 py-3 bg-white/80 outline-none"
+              >
+
+              <button class="bg-black text-white px-6 rounded-2xl hover:scale-105 transition">
+                發送
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側設定區 -->
+        <div class="space-y-6">
+
+          <!-- AI 主播選擇 -->
+          <div class="bg-black/20 rounded-3xl p-6 backdrop-blur-md border border-black/20">
+            <h2 class="text-3xl font-bold mb-6">選擇你的 AI 主播</h2>
+
+            <div class="grid grid-cols-2 gap-4">
+
+              <!-- 男主播 -->
+              <div class="bg-white/40 rounded-3xl p-4 border-4 border-black hover:scale-105 transition cursor-pointer">
+                <img
+                  src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png"
+                  alt="male host"
+                  class="w-full h-40 object-contain"
+                >
+
+                <div class="text-center text-xl font-bold mt-2">
+                  熱血男主播
+                </div>
+              </div>
+
+              <!-- 女主播 -->
+              <div class="bg-white/40 rounded-3xl p-4 hover:scale-105 transition cursor-pointer">
+                <img
+                  src="https://cdn-icons-png.flaticon.com/512/4140/4140051.png"
+                  alt="female host"
+                  class="w-full h-40 object-contain"
+                >
+
+                <div class="text-center text-xl font-bold mt-2">
+                  冷面女分析師
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 轉播設定 -->
+          <div class="bg-black/20 rounded-3xl p-6 backdrop-blur-md border border-black/20 space-y-6">
+            <h2 class="text-2xl font-bold">轉播設定</h2>
+
+            <!-- Chaos Level -->
+            <div>
+              <label class="font-bold block mb-2">Chaos Level</label>
+              <input type="range" class="w-full">
+            </div>
+
+            <!-- 音量控制 -->
+            <div>
+              <label class="font-bold block mb-2">主播音量</label>
+              <input type="range" class="w-full">
+            </div>
+
+            <!-- 聊天室毒性 -->
+            <div>
+              <label class="font-bold block mb-2">聊天室毒性</label>
+              <input type="range" class="w-full">
+            </div>
+
+            <!-- 字幕風格 -->
+            <div>
+              <label class="font-bold block mb-2">字幕風格</label>
+
+              <select class="w-full rounded-xl p-3 bg-white/80">
+                <option>熱血模式</option>
+                <option>ESPN 模式</option>
+                <option>鄉民模式</option>
+                <option>Anime 模式</option>
+              </select>
+            </div>
+
+            <!-- YouTube 連結 -->
+            <div>
+              <label class="font-bold block mb-2">影片來源</label>
+
+              <input
+                type="text"
+                placeholder="貼上 YouTube 連結"
+                class="w-full rounded-xl p-3 bg-white/80"
+              >
+            </div>
+
+            <!-- 生成按鈕 -->
+            <button class="w-full bg-black text-white py-4 rounded-2xl text-xl font-bold hover:scale-[1.02] transition shadow-2xl">
+              生成 AI 球評影片
+            </button>
+          </div>
+
+          <!-- 主播狀態 -->
+          <div class="bg-black/20 rounded-3xl p-6 backdrop-blur-md border border-black/20">
+            <h2 class="text-2xl font-bold mb-4">主播狀態</h2>
+
+            <div class="space-y-4">
+
+              <!-- 情緒值 -->
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span>🔥 情緒值</span>
+                  <span>92%</span>
+                </div>
+
+                <div class="w-full h-4 bg-white/30 rounded-full overflow-hidden">
+                  <div class="h-full w-[92%] bg-red-500"></div>
+                </div>
+              </div>
+
+              <!-- 理性值 -->
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span>🧠 理性值</span>
+                  <span>31%</span>
+                </div>
+
+                <div class="w-full h-4 bg-white/30 rounded-full overflow-hidden">
+                  <div class="h-full w-[31%] bg-blue-500"></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
